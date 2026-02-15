@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starlink Kenya | High-Speed Internet</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* BODY */
+body{
+  font-family:Poppins,sans-serif;
+  background:radial-gradient(circle at 70% 20%, #0b1e3a, #020617 80%);
+  color:white;
+  overflow-x:hidden;
+  transition: background 0.5s;
+}
+
+/* STARS */
+.stars{position:fixed;width:100%;height:100%;top:0;left:0;z-index:-2;}
+.star{position:absolute;width:2px;height:2px;background:white;opacity:.8;animation:move linear infinite;}
+@keyframes move{from{transform:translateY(100vh);}to{transform:translateY(-10vh);}}
+
+/* MOON */
+.moon{
+  position:fixed;right:7%;top:12%;
+  width:150px;height:150px;
+  border-radius:50%;
+  background:#eae6c9;
+  box-shadow:0 0 90px #eae6c9;
+  opacity:.9;
+  z-index:-1;
+  animation:float 6s ease-in-out infinite alternate;
+}
+@keyframes float{from{transform:translateY(0px);}to{transform:translateY(15px);}}
+
+/* MAIN PANEL */
+.wrapper{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+}
+.panel{
+  width:850px;max-width:95%;
+  background:rgba(10,20,40,.75);
+  backdrop-filter:blur(18px);
+  border-radius:30px;
+  padding:50px 35px 60px;
+  border:1px solid rgba(0,255,200,.25);
+  box-shadow:0 0 70px rgba(0,255,200,.25);
+  text-align:center;
+  animation:fade 1s ease;
+}
+@keyframes fade{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+/* TITLE */
+.title{font-family:Orbitron;font-size:46px;color:#00ffd5;text-shadow:0 0 18px #00ffe0, 0 0 35px #2bd2ff;}
+.subtitle{opacity:.85;margin:12px 0 35px;font-weight:500;}
+
+/* TABS */
+.tabs{
+  display:flex;
+  background:rgba(255,255,255,.05);
+  border-radius:18px;
+  padding:6px;
+  margin-bottom:35px;
+}
+.tab{
+  flex:1;
+  padding:14px;
+  cursor:pointer;
+  border-radius:14px;
+  transition:.35s;
+  font-weight:600;
+  text-align:center;
+  user-select:none;
+}
+.tab.active{
+  background:linear-gradient(45deg,#00ffd5,#2bd2ff);
+  color:#001a1a;
+  box-shadow:0 0 25px #00ffd5,0 0 35px #2bd2ff;
+}
+
+/* PLANS GRID */
+#plans-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+/* CARD */
+.plan{
+  background:linear-gradient(160deg, rgba(0,255,200,.08), rgba(0,150,255,.12));
+  border-radius:24px;
+  padding:30px;
+  border:1px solid rgba(0,255,200,.25);
+  box-shadow:0 0 35px rgba(0,255,200,.15);
+  transition:.4s;
+  animation:slideUp .6s ease;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+@keyframes slideUp{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
+.plan:hover{
+  transform:translateY(-10px) scale(1.06);
+  box-shadow:0 0 70px rgba(0,255,200,.45),0 0 100px rgba(43,210,255,.35);
+}
+.plan h2{font-size:26px;margin-bottom:10px;}
+.duration{color:#7efbe1;font-weight:600;margin-bottom:12px;}
+.features{font-size:14px;line-height:22px;margin:15px 0;opacity:.95;text-align:left;}
+.price{font-size:34px;color:#22ffe0;text-shadow:0 0 15px #00ffd5;margin-bottom:18px;}
+.buy{
+  display:inline-block;
+  padding:14px 32px;
+  border-radius:30px;
+  background:linear-gradient(45deg,#00ffd5,#2bd2ff);
+  color:#002222;
+  font-weight:700;
+  text-decoration:none;
+  box-shadow:0 0 35px #00ffd5, 0 0 45px #2bd2ff;
+  transition:.35s;
+  margin-top:12px;
+  text-align:center;
+  cursor:pointer;
+}
+.buy:hover{
+  transform:scale(1.12);
+  box-shadow:0 0 60px #00ffd5,0 0 100px #2bd2ff;
+}
+
+/* INFO DROPDOWN */
+.info-box{
+  margin-top:35px;
+  background:rgba(255,255,255,.04);
+  border-radius:18px;
+  border:1px solid rgba(0,255,200,.2);
+  overflow:hidden;
+  text-align:left;
+}
+.info-header{
+  padding:16px 20px;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:600;
+  background:rgba(0,255,200,.05);
+  transition:.35s;
+}
+.info-header:hover{background:rgba(0,255,200,.12);}
+.info-content{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .6s ease, padding .3s ease;
+  padding:0 20px;
+  line-height:24px;font-size:14px;opacity:.95;
+}
+.info-content h3{margin:18px 0 12px;color:#7efbe1;}
+.info-content h4{margin-top:18px;color:#59f3d2;}
+.info-content ul{padding-left:18px;margin-top:8px;}
+
+/* FOOTER */
+.footer{
+  margin-top:40px;
+  display:flex;justify-content:space-around;flex-wrap:wrap;
+  gap:15px;
+  opacity:.85;
+  font-size:15px;
+  font-weight:500;
+}
+.copyright{
+  margin-top:15px;
+  font-size:13px;
+  opacity:.6;
+  text-align:center;
+}
+
+/* PAYMENT MODAL */
+#paymentModal{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,.85);
+  display:none;align-items:center;justify-content:center;
+  z-index:1000;
+  animation:fade 0.4s ease;
+}
+.modal-content{
+  background:rgba(10,20,40,.95);
+  padding:35px 30px;
+  border-radius:20px;
+  width:360px;max-width:95%;
+  text-align:center;
+  position:relative;
+  box-shadow:0 0 50px rgba(0,255,200,.3);
+}
+.modal-content h2{color:#00ffd5;margin-bottom:18px;}
+.modal-content input{
+  width:100%;padding:14px;margin:12px 0;border-radius:12px;border:none;font-size:16px;
+}
+.modal-content button{
+  margin-top:18px;padding:14px 22px;border-radius:22px;
+  border:none;background:linear-gradient(45deg,#00ffd5,#2bd2ff);
+  color:#002222;font-weight:700;cursor:pointer;font-size:16px;
+  transition:.35s;
+}
+.modal-content button:hover{transform:scale(1.08);}
+.close-modal{position:absolute;top:12px;right:18px;font-size:22px;cursor:pointer;color:#fff;}
+
+/* MEDIA QUERIES */
+@media(max-width:650px){.title{font-size:32px}.panel{padding:35px 25px 45px}.tab{padding:12px}}
+@media(max-width:480px){#plans-container {grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="moon"></div>
+
+<div class="wrapper">
+  <div class="panel">
+    <div class="title">Starlink Kenya</div>
+    <div class="subtitle">Fast & Reliable Internet Powered by SpaceX</div>
+
+    <div class="tabs">
+      <div class="tab active">Data Plans</div>
+      <div class="tab">Daily</div>
+      <div class="tab">Weekly</div>
+    </div>
+
+    <div id="plans-container"></div>
+
+    <div class="info-box">
+      <div class="info-header" onclick="toggleInfo()">
+        <span>About Our Internet Service</span>
+        <span id="arrow">▼</span>
+      </div>
+      <div class="info-content" id="infoContent">
+        <h3>Next-Generation Satellite Internet in Kenya</h3>
+        <p>High-speed, low-latency broadband across Kenya using low-earth-orbit satellites.</p>
+        <h4>📡 Key Features</h4>
+        <ul>
+          <li><b>High Speed:</b> 100–300 Mbps</li>
+          <li><b>Low Latency:</b> ~20ms</li>
+          <li><b>Wide Coverage:</b> Urban & Rural Kenya</li>
+          <li><b>Easy Setup:</b> Plug & Play</li>
+          <li><b>Weather Resistant:</b> Stable in all conditions</li>
+          <li><b>No Contracts:</b> Flexible usage</li>
+        </ul>
+        <h4>🎯 Ideal For</h4>
+        <ul>
+          <li>Remote areas without fibre</li>
+          <li>Homes & small businesses</li>
+          <li>Streaming & gaming</li>
+          <li>Online classes & remote work</li>
+        </ul>
+        <div class="support">
+          <h4>Need Assistance?</h4>
+          <p>Email: <b>starrlinkhelp@gmail.com</b></p>
+          <p class="secure">Secure payment • Encrypted connection • Reliable network</p>
+          <p class="copyright">© 2026 Bluetech Connect</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>🛠 24/7 Support</div>
+      <div>⚡ Instant Access</div>
+      <div>🔒 Secure Payment</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div id="paymentModal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeModal()">×</span>
+    <h2 id="modalPlan">Buy Plan</h2>
+    <input type="text" id="phoneInput" placeholder="Enter M-Pesa Number (07XXXXXXXX)">
+    <button onclick="processPayment()">Pay Now</button>
+  </div>
+</div>
+
+<script>
+/* STARS */
+const stars=document.getElementById("stars");
+for(let i=0;i<180;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"%";
+  s.style.animationDuration=(8+Math.random()*20)+"s";
+  s.style.opacity=Math.random();
+  stars.appendChild(s);
+}
+
+/* PLANS */
+const packages={
+  data:[
+    {title:"3 Hours", duration:"Quick browsing", price:10, features:["⚡ High Speed","📶 Stable Connection","🌍 Social Media"]},
+    {title:"6 Hours", duration:"Social + YouTube", price:20, features:["⚡ High Speed","📶 Stable Connection","🌍 YouTube & TikTok"]}
+  ],
+  daily:[
+    {title:"1 Day", duration:"Full day internet", price:50, features:["⚡ Fast Speed","📶 Stable Connection","🌍 Unlimited Access"]},
+    {title:"24H Premium", duration:"High priority speed", price:80, features:["⚡ Fastest Speed","📶 Priority Connection","🌍 Full Streaming"]}
+  ],
+  weekly:[
+    {title:"3 Days", duration:"Weekend bundle", price:100, features:["⚡ High Speed","📶 Reliable Connection","🌍 Full Access"]},
+    {title:"1 Week Unlimited", duration:"Best value plan", price:300, features:["⚡ Ultra Fast","📶 Unlimited Connection","🌍 Premium Streaming"]}
+  ]
+};
+
+const container=document.getElementById("plans-container");
+const tabs=document.querySelectorAll(".tab");
+let selectedPlan = {title:'', price:0};
+
+function loadPlans(type){
+  container.innerHTML="";
+  packages[type].forEach(plan=>{
+    let card=document.createElement("div");
+    card.className="plan";
+    card.innerHTML=`
+      <h2>${plan.title}</h2>
+      <div class="duration">${plan.duration}</div>
+      <div class="features">${plan.features.join("<br>")}</div>
+      <div class="price">Ksh ${plan.price}</div>
+      <a class="buy" onclick="openPaymentModal('${plan.title}',${plan.price})">Buy Now</a>
+    `;
+    container.appendChild(card);
+  });
+}
+
+/* TAB CLICK */
+tabs.forEach((tab,i)=>{
+  tab.addEventListener("click",()=>{
+    tabs.forEach(t=>t.classList.remove("active"));
+    tab.classList.add("active");
+    const key = i===0?"data": i===1?"daily":"weekly";
+    loadPlans(key);
+  });
+});
+loadPlans('data');
+
+/* INFO DROPDOWN */
+function toggleInfo(){
+  const content=document.getElementById("infoContent");
+  const arrow=document.getElementById("arrow");
+  if(content.style.maxHeight){
+    content.style.maxHeight=null;
+    arrow.innerHTML="▼";
+  } else {
+    content.style.maxHeight=content.scrollHeight+"px";
+    arrow.innerHTML="▲";
+  }
+}
+
+/* PAYMENT MODAL */
+const modal=document.getElementById("paymentModal");
+function openPaymentModal(plan, price){
+  selectedPlan.title = plan;
+  selectedPlan.price = price;
+  document.getElementById("modalPlan").innerText = `Buy ${plan} - Ksh ${price}`;
+  modal.style.display = "flex";
+}
+function closeModal(){modal.style.display="none";}
+
+/* PROCESS PAYMENT */
+async function processPayment() {
+  const phone = document.getElementById("phoneInput").value.trim();
+  if(!/^07\d{8}$/.test(phone)) return alert("Invalid phone number.");
+
+  try {
+    const res = await fetch("/api/pay", { // your server endpoint
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({phone, plan:selectedPlan})
+    });
+    const data = await res.json();
+    if(data.success){
+      alert("Payment initiated! Check your phone.");
+    } else {
+      alert("Payment failed: " + data.message);
+    }
+  } catch(err){
+    alert("Payment failed: " + err.message);
+  }
+}
+
+
+/* CLOSE MODAL CLICK OUTSIDE */
+window.onclick = function(e){if(e.target == modal) closeModal();}
+</script>
+</body>
+</html>
